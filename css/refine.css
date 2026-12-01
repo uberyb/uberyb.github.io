@@ -1,0 +1,31 @@
+/* refine: quiet dark academic layer over cactus (delete this file + head link to revert) */
+html, body, #header, #nav, .content, footer, code, pre {
+  font-family: 'Maple Mono', 'JetBrains Mono', Menlo, monospace !important;
+}
+body { font-size: 15px; line-height: 1.7; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+.content { max-width: 68ch; }
+.content p, .content li { color: #d6d3cd; }
+
+/* headings: small, lowercase, tracked, no bold shouting */
+.content h1, .content h2, .content h3 {
+  font-size: 0.82rem !important; font-weight: 500; text-transform: lowercase;
+  letter-spacing: 0.14em; color: #8a8781 !important;
+  margin: 2.6rem 0 0.9rem; padding-bottom: 0.45rem; border-bottom: 1px solid #2a2a2a;
+}
+.content h1::before, .content h2::before, .content h3::before { content: none !important; display: none !important; }
+
+/* links: one muted accent, underline on hover only */
+a, a:visited { color: #c9a76b; text-decoration: none; background-image: none !important; }
+a:hover { color: #e3c690; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* header / nav */
+#header { margin-bottom: 1.5rem; }
+#header #nav ul li a, #header #nav ul a { color: #8a8781 !important; text-transform: lowercase; letter-spacing: 0.06em; font-size: 0.85rem; }
+#header #nav ul li a:hover { color: #e8e5df !important; text-decoration: none; }
+#header #title h1, #logo { display: none; }
+
+/* footer */
+#footer { color: #5f5c57; font-size: 0.75rem; border-top: 1px solid #2a2a2a; padding-top: 1rem; }
+#footer a { color: #8a8781; }
+
+::selection { background: #3a3226; color: #f0ede7; }
