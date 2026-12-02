@@ -1,31 +1,110 @@
-/* refine: quiet dark academic layer over cactus (delete this file + head link to revert) */
-html, body, #header, #nav, .content, footer, code, pre {
-  font-family: 'Maple Mono', 'JetBrains Mono', Menlo, monospace !important;
-}
-body { font-size: 15px; line-height: 1.7; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
-.content { max-width: 68ch; }
-.content p, .content li { color: #d6d3cd; }
+/* refine: readable dark academic layer over cactus (delete this file + its head link to revert) */
 
-/* headings: small, lowercase, tracked, no bold shouting */
-.content h1, .content h2, .content h3 {
-  font-size: 0.82rem !important; font-weight: 500; text-transform: lowercase;
-  letter-spacing: 0.14em; color: #8a8781 !important;
-  margin: 2.6rem 0 0.9rem; padding-bottom: 0.45rem; border-bottom: 1px solid #2a2a2a;
+:root {
+  --bg: #131313;
+  --text: #e2dfd9;
+  --heading: #f4f1eb;
+  --muted: #9b978f;
+  --faint: #6c6963;
+  --rule: #2b2a28;
+  --accent: #d6b26e;
+  --accent-hover: #ecd09a;
+  --sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+/* One background everywhere: paint the root, and let the body grow with its content
+   instead of being clamped to the viewport height. */
+html { background: var(--bg); border-top: 3px solid var(--accent); height: auto; min-height: 100%; }
+body {
+  background: var(--bg);
+  height: auto; min-height: 100vh;
+  font-family: var(--sans);
+  font-size: 17px; line-height: 1.65; color: var(--text);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+#header, #nav, .content, footer { font-family: var(--sans); }
+code, pre, kbd, samp { font-family: var(--mono); font-size: 0.9em; }
+
+/* Footer sits after the content rather than absolutely at the viewport bottom. */
+.content.index { display: flex; flex-direction: column; min-height: 100vh; max-width: 42rem; margin: 0 auto; }
+.content.index > article { flex: 1 0 auto; }
+#footer {
+  position: static; margin: 4rem 0 1.5rem; padding-top: 1rem;
+  border-top: 1px solid var(--rule); color: var(--faint); font-size: 0.8rem;
+}
+#footer a { color: var(--muted); text-decoration: none; text-transform: capitalize; }
+#footer a:hover { color: var(--heading); }
+#footer li { border-color: var(--rule); }
+
+/* Body text */
+.content p, .content li { color: var(--text); text-align: left; hyphens: manual; }
+.content p { margin: 0 0 1.1rem; }
+.content em { color: var(--muted); }
+.content strong { color: var(--heading); font-weight: 600; }
+
+/* Headings: normal case, real weight, high contrast */
+.content h1, .content h2, .content h3, .content h4 {
+  font-family: var(--sans); color: var(--heading) !important;
+  text-transform: none; letter-spacing: -0.01em; font-weight: 650;
+  line-height: 1.3; border: 0; padding: 0;
 }
 .content h1::before, .content h2::before, .content h3::before { content: none !important; display: none !important; }
 
-/* links: one muted accent, underline on hover only */
-a, a:visited { color: #c9a76b; text-decoration: none; background-image: none !important; }
-a:hover { color: #e3c690; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.content .page-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.5rem 0 1.25rem; }
+.content .page-title::first-letter { text-transform: uppercase; }
+.content h1 { font-size: 1.35rem; margin: 2.75rem 0 0.35rem; }
+.content h2 {
+  font-size: 1.3rem; margin: 2.75rem 0 0.9rem; padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.content h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
 
-/* header / nav */
-#header { margin-bottom: 1.5rem; }
-#header #nav ul li a, #header #nav ul a { color: #8a8781 !important; text-transform: lowercase; letter-spacing: 0.06em; font-size: 0.85rem; }
-#header #nav ul li a:hover { color: #e8e5df !important; text-decoration: none; }
+/* Links: one accent, a quiet underline that strengthens on hover */
+a, a:visited { color: var(--accent); }
+.content a, .content a:visited {
+  color: var(--accent); background-image: none !important;
+  text-decoration: underline; text-decoration-color: rgba(214, 178, 110, 0.35);
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.content a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+/* Paper titles are links: keep them white, accent on hover */
+.content h1 a, .content h1 a:visited, .content h2 a, .content h3 a {
+  color: var(--heading); text-decoration: none;
+}
+.content h1 a:hover, .content h2 a:hover, .content h3 a:hover {
+  color: var(--accent-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+
+/* Meta line under a paper title (authors · status · PDF links) */
+.content h1:not(.page-title) + p, .content .page-title + p {
+  color: var(--muted); font-size: 0.92rem; margin-bottom: 0.8rem;
+}
+.content h1:not(.page-title) + p a, .content .page-title + p a {
+  display: inline-block; padding: 0.05em 0.55em; margin: 0.1em 0;
+  border: 1px solid rgba(214, 178, 110, 0.45); border-radius: 4px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+}
+.content h1:not(.page-title) + p a:hover, .content .page-title + p a:hover {
+  background: rgba(214, 178, 110, 0.12); border-color: var(--accent); text-decoration: none;
+}
+
+/* Header / nav */
+#header { margin-bottom: 2rem; }
 #header #title h1, #logo { display: none; }
+#header #nav ul li a, #header #nav ul a {
+  color: var(--muted) !important; font-size: 0.95rem; font-weight: 500;
+  text-transform: capitalize; background-image: none;
+}
+#header #nav ul li a:hover { color: var(--heading) !important; text-decoration: none; }
+#header #nav ul li { border-color: var(--rule); }
 
-/* footer */
-#footer { color: #5f5c57; font-size: 0.75rem; border-top: 1px solid #2a2a2a; padding-top: 1rem; }
-#footer a { color: #8a8781; }
+::selection { background: #4a3d24; color: #fff8ec; }
 
-::selection { background: #3a3226; color: #f0ede7; }
+@media (max-width: 39rem) {
+  body { font-size: 16px; }
+  .content .page-title { font-size: 1.6rem; }
+  .content h1 { font-size: 1.2rem; }
+  #footer { text-align: center; }
+}

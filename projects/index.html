@@ -37,7 +37,7 @@
 
 
     <!-- styles -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
     
 <link rel="stylesheet" href="/css/style.css">
 
@@ -97,6 +97,9 @@
   
 
   <div class="content" itemprop="articleBody">
+      
+        <h1 class="page-title" itemprop="name headline">projects</h1>
+      
       
           <p>Here are some projects I am currently working on.</p>
 <h1 id="The-great-Solovay-Kitaev-word-search"><a href="#The-great-Solovay-Kitaev-word-search" class="headerlink" title="The great Solovay-Kitaev word search"></a>The great Solovay-Kitaev word search</h1><p>In classical computing there is a theorem that you can build any circuit from a finite set of “universal” gates. These gates are universal in the sense that any circuit can be composed of just gates from this set, for example {${\text{AND}, \text{NOT}}$} is commonly taken as a universal and complete set of gates from which all others can be derived. In quantum computing you are allowed a continuum of gates, in general you consider elements of the compact Lie group $SU(n)$ which are $n \times n$ unitary matrices of determinant 1. A concrete example of a continuous family of gates are rotations by some angle $\theta$ where $\theta$ varies continuously. The Solovay-Kitaev theorem is a fundamental theorem of quantum computing which asserts that given an inverse-closed subset $\mathcal{G}$ of $SU(n)$ where $\mathcal{G}$ densely generates the Lie group, you can construct a sequence of elements (also called words) in $\mathcal{G}$ which can approximate any $U \in SU(n)$. If $S$ is such a word then we have an important result that for some precision $\varepsilon$ we can achieve $||S - U|| &lt; \varepsilon$ with a word length of $O((\log 1 &#x2F; \varepsilon)^{\alpha})$ where $\alpha &gt; 3$. In other words, the exponent $\alpha$ directly corresponds to compilation overhead for all your quantum operations. </p>
